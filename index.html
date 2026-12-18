@@ -1166,6 +1166,351 @@
 
     .bgm-pill-toggle:hover { border-color: var(--gold); color: var(--gold); }
 
+
+    /* ── 오프닝 표지 화면 (세이프 / 언세이프 표지 쇼케이스) ── */
+    body.opening-lock { overflow: hidden; }
+
+    .opening-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 10%, rgba(216, 178, 108, 0.09), transparent 68%),
+        radial-gradient(ellipse 60% 42% at 80% 90%, rgba(168, 57, 43, 0.10), transparent 70%),
+        linear-gradient(180deg, #0b0a09 0%, #12100d 55%, #0a0908 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 36px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+
+    .opening-overlay::before {
+      content: "";
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 170px;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: cover;
+      opacity: 0.75;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath d='M0,128 C160,82 280,122 440,76 C600,32 740,104 910,58 C1080,14 1230,90 1370,54 C1405,46 1425,52 1440,56 L1440,180 L0,180 Z' fill='%23d8b26c' fill-opacity='0.035'/%3E%3Cpath d='M0,148 C190,110 340,142 540,100 C720,62 880,126 1070,90 C1230,58 1340,112 1440,94 L1440,180 L0,180 Z' fill='%23f5efe4' fill-opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    .opening-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      margin: auto 0;
+    }
+
+    .opening-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .opening-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #f3c6bf;
+      background: rgba(168, 57, 43, 0.20);
+      border: 1px solid rgba(196, 81, 67, 0.65);
+      padding: 4px 13px;
+      border-radius: 2px;
+    }
+
+    .opening-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(28px, 4.8vw, 44px);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      line-height: 1.22;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .opening-quote {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(13px, 2vw, 15px);
+      color: var(--muted);
+    }
+
+    .opening-covers {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .cover-card {
+      background: rgba(25, 22, 18, 0.90);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cover-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.68);
+    }
+
+    .cover-card.safe:hover { border-color: var(--place); }
+    .cover-card.unsafe:hover { border-color: #c95647; }
+
+    .cover-media {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      max-height: 46vh;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0a0908;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .cover-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 46vh;
+      object-fit: contain;
+    }
+
+    .cover-media.missing img { display: none; }
+    .cover-media.missing .thumb-fallback {
+      display: flex;
+      min-height: 260px;
+    }
+
+    .cover-zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 10.5px;
+      color: var(--text);
+      background: rgba(15, 14, 12, 0.80);
+      border: 1px solid rgba(216, 178, 108, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      pointer-events: none;
+    }
+
+    .cover-media:hover .cover-zoom-hint { opacity: 1; }
+    .cover-media.missing .cover-zoom-hint { display: none; }
+
+    .cover-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .cover-badge.safe {
+      color: var(--place-text);
+      background: var(--place-soft);
+      border: 1px solid rgba(90, 148, 119, 0.55);
+    }
+
+    .cover-badge.unsafe {
+      color: #f6c2bb;
+      background: var(--seal-soft);
+      border: 1px solid rgba(196, 81, 67, 0.60);
+    }
+
+    .cover-name {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(18px, 2.3vw, 21px);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cover-play-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 2px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      background: var(--gold-soft);
+      transition: 0.15s ease;
+    }
+
+    .cover-play-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #14110e;
+    }
+
+    .opening-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .op-btn {
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-family: "Noto Sans KR", sans-serif;
+    }
+
+    .op-btn:hover { transform: translateY(-1px); }
+
+    .op-btn.primary {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #14110e;
+      box-shadow: 0 8px 24px rgba(216, 178, 108, 0.25);
+    }
+
+    .op-btn.primary:hover {
+      background: #e5c380;
+      border-color: #e5c380;
+    }
+
+    .op-btn.secondary {
+      background: rgba(27, 24, 21, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .op-btn.secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .opening-hint {
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    /* 배너 내 '표지 다시 보기' 버튼 */
+    .banner-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reopen-btn {
+      border: 1px solid var(--paper-border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--paper-ink);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .reopen-btn:hover {
+      border-color: var(--paper-seal);
+      color: var(--paper-seal);
+      background: #ffffff;
+    }
+
+    /* 오프닝 표지 확대 보기 */
+    .cover-zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(6, 5, 4, 0.92);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .cover-zoom.open { display: flex; }
+
+    .cover-zoom-inner {
+      position: relative;
+      max-width: min(92vw, 960px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-zoom img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78);
+      display: block;
+    }
+
+    .cover-zoom-cap {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 14px;
+      color: var(--text);
+      background: rgba(21, 19, 16, 0.92);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
     @media (max-width: 820px) {
       .lb-panel {
         grid-template-columns: 1fr;
@@ -1188,15 +1533,76 @@
       .top-btn { right: 12px; bottom: 12px; }
       .bgm-panel { width: calc(100vw - 24px); }
       .bgm-pill { max-width: calc(100vw - 72px); }
+      .opening-overlay { align-items: flex-start; padding: 22px 14px 32px; }
+      .opening-covers { grid-template-columns: 1fr; gap: 16px; }
+      .cover-media, .cover-media img { max-height: 52vh; }
+      .op-btn { width: 100%; max-width: 300px; }
     }
   </style>
 </head>
-<body>
+<body class="opening-lock">
+
+  <!-- 오프닝 표지 화면: 세이프(sg1.png) · 언세이프(sg2.png) -->
+  <section class="opening-overlay" id="openingOverlay" role="dialog" aria-modal="true" aria-label="삼국연의 표지 오프닝">
+    <div class="opening-inner">
+      <div class="opening-head">
+        <span class="opening-seal">三國演義 · COVER SHOWCASE</span>
+        <h2 class="opening-title">삼국연의 시뮬레이션</h2>
+        <p class="opening-quote">『천하대세 분구필합 합구필분(天下大勢 分久必合 合久必分)』</p>
+      </div>
+
+      <div class="opening-covers">
+        <article class="cover-card safe">
+          <div class="cover-media" id="coverMediaSafe" data-cover-zoom="safe" title="클릭하여 크게 보기">
+            <img id="coverImgSafe" alt="세이프 버전 — 삼국연의 시뮬레이션 표지" />
+            <div class="thumb-fallback" id="coverFbSafe"></div>
+            <span class="cover-zoom-hint">클릭해서 확대</span>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-badge safe">SAFE · 세이프 버전</span>
+            <div class="cover-name">삼국연의 시뮬레이션</div>
+            <a class="cover-play-link" id="coverLinkSafe" target="_blank" rel="noopener noreferrer" style="display:none;">플레이하러 가기 ↗</a>
+          </div>
+        </article>
+
+        <article class="cover-card unsafe">
+          <div class="cover-media" id="coverMediaUnsafe" data-cover-zoom="unsafe" title="클릭하여 크게 보기">
+            <img id="coverImgUnsafe" alt="언세이프 버전 — 삼국연의 파워업키트 표지" />
+            <div class="thumb-fallback" id="coverFbUnsafe"></div>
+            <span class="cover-zoom-hint">클릭해서 확대</span>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-badge unsafe">UNSAFE · 언세이프 버전</span>
+            <div class="cover-name">삼국연의 파워업키트</div>
+            <a class="cover-play-link" id="coverLinkUnsafe" target="_blank" rel="noopener noreferrer" style="display:none;">플레이하러 가기 ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="opening-actions">
+        <button type="button" class="op-btn primary" id="enterWithBgmBtn">♫ 음악과 함께 입장</button>
+        <button type="button" class="op-btn secondary" id="enterQuietBtn">조용히 입장 →</button>
+      </div>
+      <p class="opening-hint">등장인물 310명 · 연의 일러스트 100장 · 장소 50곳 (Esc 키로 바로 입장)</p>
+    </div>
+  </section>
+
+  <!-- 표지 확대 뷰어 -->
+  <div class="cover-zoom" id="coverZoom" role="dialog" aria-modal="true" aria-label="표지 크게 보기">
+    <div class="cover-zoom-inner">
+      <img id="coverZoomImg" alt="" />
+      <div class="cover-zoom-cap" id="coverZoomCap"></div>
+    </div>
+  </div>
+
   <header>
     <span class="seal-badge">三國演義 · IMAGE ARCHIVE</span>
     <h1>삼국연의 시뮬레이션 아카이브</h1>
     <p class="quote">『천하대세 분구필합 합구필분(天下大勢 分久必合 合久必分)』  - 일러스트 460장 미리보기</p>
     <div class="stats" id="statsBar"></div>
+    <div class="banner-actions">
+      <button type="button" class="reopen-btn" id="reopenOpeningBtn">표지 다시 보기</button>
+    </div>
   </header>
 
   <div class="toolbar">
@@ -2029,8 +2435,143 @@
       pillTitle.addEventListener("click", () => setOpen(!playerEl.classList.contains("open")));
       collapseBtn.addEventListener("click", () => setOpen(false));
 
+      window.samgukStartBgm = function () {
+        if (audio.paused || audio.ended) {
+          if (audio.error || !audio.currentSrc) loadTrack(trackIdx, true);
+          else attemptPlay();
+        }
+      };
+
       syncModeUi();
       loadTrack(0, false);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // 추후 크랙 작품 링크가 확정되면 아래 빈 문자열에 URL을 넣으시면
+      // 각 표지 카드 아래에 "플레이하러 가기 ↗" 버튼이 자동으로 나타납니다.
+      const COVER_LINKS = {
+        safe: "",
+        unsafe: ""
+      };
+
+      // 1순위: 저장소 루트 (sg1.png, sg2.png), 2순위: images/ 폴더 자동 폴백
+      const COVERS = {
+        safe: {
+          title: "세이프 버전 · 삼국연의 시뮬레이션",
+          paths: ["sg1.png", "images/sg1.png"],
+          imgId: "coverImgSafe",
+          mediaId: "coverMediaSafe",
+          fbId: "coverFbSafe",
+          linkId: "coverLinkSafe",
+          url: COVER_LINKS.safe
+        },
+        unsafe: {
+          title: "언세이프 버전 · 삼국연의 파워업키트",
+          paths: ["sg2.png", "images/sg2.png"],
+          imgId: "coverImgUnsafe",
+          mediaId: "coverMediaUnsafe",
+          fbId: "coverFbUnsafe",
+          linkId: "coverLinkUnsafe",
+          url: COVER_LINKS.unsafe
+        }
+      };
+
+      const overlay = document.getElementById("openingOverlay");
+      const enterWithBgmBtn = document.getElementById("enterWithBgmBtn");
+      const enterQuietBtn = document.getElementById("enterQuietBtn");
+      const reopenBtn = document.getElementById("reopenOpeningBtn");
+      const coverZoom = document.getElementById("coverZoom");
+      const coverZoomImg = document.getElementById("coverZoomImg");
+      const coverZoomCap = document.getElementById("coverZoomCap");
+
+      function loadCover(cfg) {
+        const imgEl = document.getElementById(cfg.imgId);
+        const mediaEl = document.getElementById(cfg.mediaId);
+        const fbEl = document.getElementById(cfg.fbId);
+        const linkEl = document.getElementById(cfg.linkId);
+        let attempt = 0;
+
+        mediaEl.classList.remove("missing");
+        imgEl.onerror = () => {
+          attempt += 1;
+          if (attempt < cfg.paths.length) {
+            imgEl.src = cfg.paths[attempt];
+          } else {
+            imgEl.onerror = null;
+            mediaEl.classList.add("missing");
+            fbEl.textContent = "";
+            const st = document.createElement("strong");
+            st.textContent = "표지 이미지 준비 중";
+            const sm = document.createElement("span");
+            sm.textContent = cfg.paths[0];
+            fbEl.append(st, sm);
+          }
+        };
+        imgEl.src = cfg.paths[0];
+
+        if (cfg.url && /^https?:\/\//i.test(cfg.url)) {
+          linkEl.href = cfg.url;
+          linkEl.style.display = "inline-flex";
+        }
+      }
+
+      function showOpening() {
+        overlay.classList.remove("is-hidden");
+        overlay.scrollTop = 0;
+        document.body.classList.add("opening-lock");
+      }
+
+      function hideOpening(startMusic) {
+        closeZoom();
+        overlay.classList.add("is-hidden");
+        document.body.classList.remove("opening-lock");
+        if (startMusic && typeof window.samgukStartBgm === "function") {
+          window.samgukStartBgm();
+        }
+      }
+
+      function openZoom(key) {
+        const cfg = COVERS[key];
+        if (!cfg) return;
+        const mediaEl = document.getElementById(cfg.mediaId);
+        const imgEl = document.getElementById(cfg.imgId);
+        if (mediaEl.classList.contains("missing") || !imgEl.currentSrc) return;
+        coverZoomImg.src = imgEl.currentSrc;
+        coverZoomImg.alt = cfg.title;
+        coverZoomCap.textContent = cfg.title;
+        coverZoom.classList.add("open");
+      }
+
+      function closeZoom() {
+        coverZoom.classList.remove("open");
+        coverZoomImg.removeAttribute("src");
+      }
+
+      document.querySelectorAll("[data-cover-zoom]").forEach((el) => {
+        el.addEventListener("click", () => openZoom(el.dataset.coverZoom));
+      });
+
+      coverZoom.addEventListener("click", closeZoom);
+      enterWithBgmBtn.addEventListener("click", () => hideOpening(true));
+      enterQuietBtn.addEventListener("click", () => hideOpening(false));
+      if (reopenBtn) reopenBtn.addEventListener("click", showOpening);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (coverZoom.classList.contains("open")) {
+          e.stopPropagation();
+          closeZoom();
+        } else if (!overlay.classList.contains("is-hidden")) {
+          e.stopPropagation();
+          hideOpening(false);
+        }
+      }, true);
+
+      loadCover(COVERS.safe);
+      loadCover(COVERS.unsafe);
+      showOpening();
     })();
   </script>
 </body>
