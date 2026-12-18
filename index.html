@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>삼국연의 시뮬레이션 — 인물 310 · 연의 일러스트 100 아카이브</title>
+  <title>삼국연의 시뮬레이션 — 인물 310 · 연의 100 · 장소 50 아카이브</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -33,6 +33,9 @@
       --hist-soft: rgba(88, 132, 171, 0.20);
       --hist-text: #c2dcf2;
       --rom-text: #f5c1ba;
+      --place: #5a9477;
+      --place-soft: rgba(90, 148, 119, 0.20);
+      --place-text: #bde6d0;
       --radius: 10px;
     }
 
@@ -168,7 +171,7 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
@@ -279,8 +282,9 @@
 
     .legend {
       display: inline-flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
+      flex-wrap: wrap;
       font-size: 12px;
     }
 
@@ -310,11 +314,23 @@
       border: 1px solid rgba(216, 178, 108, 0.4);
     }
 
+    .mini-badge.pl {
+      background: var(--place-soft);
+      color: var(--place-text);
+      border: 1px solid rgba(90, 148, 119, 0.45);
+    }
+
     /* 그리드 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
       gap: 18px;
+    }
+
+    /* 장소 탭 전용 파노라마 그리드 (21:9 와이드 풍경 돋보임) */
+    .grid.place-mode {
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -348,6 +364,14 @@
       aspect-ratio: 4 / 3;
     }
 
+    .thumb.place {
+      aspect-ratio: 16 / 9;
+    }
+
+    .grid.place-mode .thumb.place {
+      aspect-ratio: 21 / 9;
+    }
+
     .thumb img {
       width: 100%;
       height: 100%;
@@ -356,7 +380,8 @@
       display: block;
     }
 
-    .thumb.event img {
+    .thumb.event img,
+    .thumb.place img {
       object-position: center center;
     }
 
@@ -420,6 +445,10 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--gold);
+    }
+
+    .card-meta.place-meta {
+      color: var(--place-text);
     }
 
     .card-title {
@@ -515,14 +544,39 @@
       background: var(--bg-elev);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      max-width: 1080px;
+      max-width: 1120px;
       width: 100%;
       max-height: 92vh;
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.95fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
       overflow: hidden;
       position: relative;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    /* 와이드(장소 21:9) 전용 모달: 위 이미지 + 아래 상세 설명 */
+    .lb-panel.wide-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      max-width: 960px;
+    }
+
+    .lb-panel.wide-layout .lb-media {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      min-height: 180px;
+      max-height: 44vh;
+      padding: 14px;
+    }
+
+    .lb-panel.wide-layout .lb-media img {
+      max-height: 40vh;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .lb-panel.wide-layout .lb-info {
+      max-height: 48vh;
     }
 
     .lb-close {
@@ -569,7 +623,7 @@
     .lb-media.missing .thumb-fallback {
       display: flex;
       width: 100%;
-      min-height: 320px;
+      min-height: 220px;
       border-radius: 8px;
     }
 
@@ -579,7 +633,7 @@
       max-height: 92vh;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .lb-cat {
@@ -595,6 +649,12 @@
       font-size: clamp(20px, 2.8vw, 26px);
       color: var(--text);
       line-height: 1.3;
+    }
+
+    .lb-sub {
+      font-size: 12.5px;
+      color: var(--place-text);
+      margin-top: -6px;
     }
 
     .code-box {
@@ -650,6 +710,11 @@
       background: linear-gradient(90deg, var(--gold-soft), var(--card) 38%);
     }
 
+    .desc-block.pl {
+      border-left: 3px solid var(--place);
+      background: linear-gradient(90deg, var(--place-soft), var(--card) 38%);
+    }
+
     .desc-label {
       font-size: 12px;
       font-weight: 700;
@@ -662,11 +727,12 @@
     .desc-block.hist .desc-label { color: var(--hist-text); }
     .desc-block.rom .desc-label { color: var(--rom-text); }
     .desc-block.ev .desc-label { color: var(--gold); }
+    .desc-block.pl .desc-label { color: var(--place-text); }
 
     .desc-body {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text);
-      line-height: 1.68;
+      line-height: 1.72;
     }
 
     .lb-nav {
@@ -732,16 +798,18 @@
         max-height: 92vh;
         overflow-y: auto;
       }
+      .lb-panel.wide-layout .lb-info { max-height: none; }
       .lb-media {
         border-right: none;
         border-bottom: 1px solid var(--border);
         max-height: 46vh;
-        min-height: 220px;
+        min-height: 200px;
         padding: 14px;
       }
       .lb-media img { max-height: 42vh; }
       .lb-info { max-height: none; overflow-y: visible; }
       .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .grid.place-mode { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -754,23 +822,24 @@
   </header>
 
   <div class="toolbar">
-      <div class="toolbar-row">
-        <div class="tabs" id="tabs">
-          <button class="tab active" data-tab="all">전체 (410)</button>
-          <button class="tab" data-tab="character">등장인물 (310)</button>
-          <button class="tab" data-tab="event">연의 일러스트 (100)</button>
-        </div>
-        <div class="search-controls">
-          <input type="search" id="searchInput" placeholder="이름·자·코드(1_2, a_1)·정사/연의 내용 검색…" />
-          <select id="sortSelect" aria-label="정렬 방식">
-            <option value="default">분류·순서순</option>
-            <option value="alpha">가나다순</option>
-            <option value="code">파일코드순</option>
-          </select>
-        </div>
+    <div class="toolbar-row">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="all">전체 (460)</button>
+        <button class="tab" data-tab="character">등장인물 (310)</button>
+        <button class="tab" data-tab="event">연의 일러스트 (100)</button>
+        <button class="tab" data-tab="place">장소 (50)</button>
       </div>
-      <div class="chips-wrap" id="chips"></div>
+      <div class="search-controls">
+        <input type="search" id="searchInput" placeholder="이름·자·지역·코드(1_2, a_1, plB_1)·정사/연의 검색…" />
+        <select id="sortSelect" aria-label="정렬 방식">
+          <option value="default">분류·순서순</option>
+          <option value="alpha">가나다순</option>
+          <option value="code">파일코드순</option>
+        </select>
+      </div>
     </div>
+    <div class="chips-wrap" id="chips"></div>
+  </div>
 
   <main class="container">
     <div class="meta-bar">
@@ -779,6 +848,7 @@
         <span class="mini-badge hist">정사</span>
         <span class="mini-badge rom">연의</span>
         <span class="mini-badge ev">사건</span>
+        <span class="mini-badge pl">장소</span>
       </div>
     </div>
 
@@ -787,7 +857,7 @@
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 상세 보기">
-    <div class="lb-panel">
+    <div class="lb-panel" id="lbPanel">
       <button class="lb-close" id="lbClose" aria-label="닫기">×</button>
       <div class="lb-media" id="lbMedia">
         <img id="lbImg" alt="" />
@@ -796,6 +866,7 @@
       <div class="lb-info">
         <div class="lb-cat" id="lbCat"></div>
         <h2 class="lb-title" id="lbTitle"></h2>
+        <div class="lb-sub" id="lbSub" style="display:none;"></div>
         <div class="code-box">
           <span class="code-text" id="lbCode"></span>
           <button class="copy-btn" id="copyTagBtn">출력코드 복사</button>
@@ -814,7 +885,7 @@
   <button class="top-btn" id="topBtn" aria-label="맨 위로">↑</button>
 
   <footer>
-    삼국연의 시뮬레이션 도감 · 파일 규칙: <code>images/분류_상황.png</code> · 제작: 호거아
+    삼국연의 시뮬레이션 도감 · 파일 규칙: <code>images/분류_상황.png</code> (인물 · 연의 a~e · 장소 plA/plB/plC) · 제작: 호거아
   </footer>
 
   <script src="data.js"></script>
@@ -828,6 +899,7 @@
 
       const evGroupMap = Object.fromEntries(GALLERY_META.eventGroups.map((g) => [g.id, g]));
       const chGroupMap = Object.fromEntries(GALLERY_META.characterGroups.map((g) => [g.id, g]));
+      const plGroupMap = Object.fromEntries((GALLERY_META.placeGroups || []).map((g) => [g.id, g]));
 
       let currentTab = "all";
       let currentGroup = "ALL";
@@ -846,11 +918,13 @@
       const pager = document.getElementById("pager");
 
       const lightbox = document.getElementById("lightbox");
+      const lbPanel = document.getElementById("lbPanel");
       const lbMedia = document.getElementById("lbMedia");
       const lbImg = document.getElementById("lbImg");
       const lbFallback = document.getElementById("lbFallback");
       const lbCat = document.getElementById("lbCat");
       const lbTitle = document.getElementById("lbTitle");
+      const lbSub = document.getElementById("lbSub");
       const lbCode = document.getElementById("lbCode");
       const lbDescriptions = document.getElementById("lbDescriptions");
       const lbIndex = document.getElementById("lbIndex");
@@ -861,10 +935,12 @@
       // 상단 요약 배지
       const charCount = GALLERY_ITEMS.filter((i) => i.category === "character").length;
       const evCount = GALLERY_ITEMS.filter((i) => i.category === "event").length;
+      const plCount = GALLERY_ITEMS.filter((i) => i.category === "place").length;
       const statsData = [
         ["전체 아카이브", `${GALLERY_ITEMS.length}점`],
         ["등장인물", `${charCount}명 · ${GALLERY_META.characterGroups.length}개 분류`],
-        ["연의 일러스트", `${evCount}장 · ${GALLERY_META.eventGroups.length}개 시대`]
+        ["연의 일러스트", `${evCount}장 · ${GALLERY_META.eventGroups.length}개 시대`],
+        ["장소", `${plCount}곳 · ${(GALLERY_META.placeGroups || []).length}개 권역`]
       ];
       statsData.forEach(([k, v]) => {
         const pill = document.createElement("span");
@@ -902,6 +978,10 @@
           const g = evGroupMap[item.group];
           return g ? g.label : item.group.toUpperCase();
         }
+        if (item.category === "place") {
+          const g = plGroupMap[item.group];
+          return g ? g.label : item.groupName || item.group;
+        }
         const g = chGroupMap[item.group];
         return g ? `${item.group}. ${g.label}` : item.groupName || item.group;
       }
@@ -910,9 +990,11 @@
         chipsEl.textContent = "";
         if (currentTab === "all") return;
 
-        const list = currentTab === "event"
-          ? GALLERY_META.eventGroups
-          : GALLERY_META.characterGroups;
+        let list = [];
+        if (currentTab === "event") list = GALLERY_META.eventGroups;
+        else if (currentTab === "character") list = GALLERY_META.characterGroups;
+        else if (currentTab === "place") list = GALLERY_META.placeGroups || [];
+
         const total = list.reduce((sum, g) => sum + g.count, 0);
 
         const allBtn = document.createElement("button");
@@ -949,6 +1031,8 @@
           const hay = [
             it.title,
             it.rawTitle,
+            it.hanja,
+            it.province,
             it.code,
             it.tag,
             it.groupName,
@@ -971,13 +1055,14 @@
       function renderGrid() {
         filtered = computeFiltered();
         const shown = filtered.slice(0, visibleLimit);
+        grid.classList.toggle("place-mode", currentTab === "place");
         countText.textContent = `표시 중 ${shown.length} / 검색 결과 ${filtered.length}개 (전체 ${GALLERY_ITEMS.length}개)`;
         grid.textContent = "";
 
         if (filtered.length === 0) {
           const empty = document.createElement("div");
           empty.className = "empty";
-          empty.textContent = "검색 조건에 맞는 인물이나 일러스트가 없습니다.";
+          empty.textContent = "검색 조건에 맞는 인물, 일러스트, 장소가 없습니다.";
           grid.appendChild(empty);
           pager.textContent = "";
           return;
@@ -990,7 +1075,7 @@
           card.addEventListener("click", () => openLightbox(idx));
 
           const thumb = document.createElement("div");
-          thumb.className = "thumb" + (it.category === "event" ? " event" : "");
+          thumb.className = "thumb" + (it.category === "event" ? " event" : it.category === "place" ? " place" : "");
 
           const img = document.createElement("img");
           img.alt = it.title;
@@ -1011,8 +1096,10 @@
           body.className = "card-body";
 
           const meta = document.createElement("div");
-          meta.className = "card-meta";
-          meta.textContent = getGroupDisplay(it);
+          meta.className = "card-meta" + (it.category === "place" ? " place-meta" : "");
+          meta.textContent = it.category === "place"
+            ? `${getGroupDisplay(it)} · ${it.province || ""}`
+            : getGroupDisplay(it);
 
           const title = document.createElement("div");
           title.className = "card-title";
@@ -1020,15 +1107,32 @@
 
           const snippet = document.createElement("div");
           snippet.className = "card-snippet";
-          snippet.textContent = it.category === "event" ? it.desc : it.history;
+          snippet.textContent = it.category === "character" ? it.history : it.desc;
 
           const badges = document.createElement("div");
           badges.className = "card-badges";
           if (it.category === "event") {
-            const b = document.createElement("span");
-            b.className = "mini-badge ev";
-            b.textContent = "연의 사건";
-            badges.appendChild(b);
+            const b0 = document.createElement("span");
+            b0.className = "mini-badge ev";
+            b0.textContent = "연의 사건";
+            const b1 = document.createElement("span");
+            b1.className = "mini-badge hist";
+            b1.textContent = "정사";
+            const b2 = document.createElement("span");
+            b2.className = "mini-badge rom";
+            b2.textContent = "연의";
+            badges.append(b0, b1, b2);
+          } else if (it.category === "place") {
+            const b0 = document.createElement("span");
+            b0.className = "mini-badge pl";
+            b0.textContent = "장소";
+            const b1 = document.createElement("span");
+            b1.className = "mini-badge hist";
+            b1.textContent = "정사";
+            const b2 = document.createElement("span");
+            b2.className = "mini-badge rom";
+            b2.textContent = "연의";
+            badges.append(b0, b1, b2);
           } else {
             const b1 = document.createElement("span");
             b1.className = "mini-badge hist";
@@ -1086,17 +1190,33 @@
         currentIndex = idx;
         const it = filtered[currentIndex];
         lbImg.alt = it.title;
+        lbPanel.classList.toggle("wide-layout", it.category === "place");
         attachImageWithFallback(lbImg, lbMedia, lbFallback, it.code);
 
-        lbCat.textContent = it.category === "event"
-          ? `연의 일러스트 · ${it.era} (${it.group.toUpperCase()}-${it.order})`
-          : `등장인물 · ${getGroupDisplay(it)}`;
+        if (it.category === "event") {
+          lbCat.textContent = `연의 일러스트 · ${it.era} (${it.group.toUpperCase()}-${it.order})`;
+          lbSub.style.display = "none";
+        } else if (it.category === "place") {
+          lbCat.textContent = `장소 · ${getGroupDisplay(it)} (${it.group}-${it.order})`;
+          lbSub.textContent = `행정구역(후한·삼국 기준): ${it.province || ""}`;
+          lbSub.style.display = it.province ? "block" : "none";
+        } else {
+          lbCat.textContent = `등장인물 · ${getGroupDisplay(it)}`;
+          lbSub.style.display = "none";
+        }
+
         lbTitle.textContent = it.title;
         lbCode.textContent = `${it.tag}  |  ${it.code}`;
 
         lbDescriptions.textContent = "";
         if (it.category === "event") {
-          lbDescriptions.appendChild(createDescBlock("ev", "사건 및 장면 설명", it.desc));
+          if (it.desc) lbDescriptions.appendChild(createDescBlock("ev", "사건 개요", it.desc));
+          if (it.history) lbDescriptions.appendChild(createDescBlock("hist", "정사(正史) · 실제 역사", it.history));
+          if (it.romance) lbDescriptions.appendChild(createDescBlock("rom", "연의(演義) 서사 · 각색", it.romance));
+        } else if (it.category === "place") {
+          if (it.desc) lbDescriptions.appendChild(createDescBlock("pl", "지리 · 전략적 가치", it.desc));
+          if (it.history) lbDescriptions.appendChild(createDescBlock("hist", "정사(正史) 속 역사", it.history));
+          if (it.romance) lbDescriptions.appendChild(createDescBlock("rom", "연의(演義) 주요 장면", it.romance));
         } else {
           lbDescriptions.appendChild(createDescBlock("hist", "정사(正史) 기록", it.history));
           lbDescriptions.appendChild(createDescBlock("rom", "연의(演義) 서사", it.romance));
