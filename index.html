@@ -9,33 +9,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 수묵화 · 한지 팔레트 (여백 / 농묵 / 담묵 / 주사 낙관 / 청묵 / 고금) */
-      --bg: #ffffff;
-      --bg-paper: #faf9f6;
-      --bg-elev: #f5f3ee;
-      --card: #ffffff;
-      --card-hover: #fcfbf8;
-      --border: #e1ddd5;
-      --border-strong: #b4ada0;
-      --ink: #191816;
-      --ink-soft: rgba(25, 24, 22, 0.06);
-      --text: #1e1d1a;
-      --muted: #58544c;
-      --dim: #7a746a;
-      --seal: #a33224;
-      --seal-border: #8c271b;
-      --seal-soft: rgba(163, 50, 36, 0.07);
-      --rom-text: #832418;
-      --hist: #355873;
-      --hist-soft: rgba(53, 88, 115, 0.08);
-      --hist-text: #244056;
-      --ochre: #86652c;
-      --ochre-soft: rgba(134, 101, 44, 0.09);
-      --ochre-text: #6a4e1f;
-      --shadow-card: 0 2px 8px rgba(25, 24, 22, 0.04);
-      --shadow-hover: 0 12px 28px rgba(25, 24, 22, 0.10);
-      --shadow-modal: 0 24px 72px rgba(20, 19, 17, 0.28);
-      --radius: 8px;
+      /* 배너 위(한지·백지) */
+      --paper-ink: #191816;
+      --paper-muted: #4d4942;
+      --paper-border: #d8d2c7;
+      --paper-seal: #a33224;
+
+      /* 배너 아래(먹빛·흑지 다크 테마 — 고대비 가독성) */
+      --bg: #0f0e0c;
+      --bg-elev: #191714;
+      --card: #1b1815;
+      --card-hover: #25211c;
+      --border: #332d25;
+      --border-strong: #5d4d3a;
+      --text: #f5efe4;
+      --muted: #beb3a2;
+      --dim: #928675;
+      --gold: #d8b26c;
+      --gold-soft: rgba(216, 178, 108, 0.14);
+      --seal: #a8392b;
+      --seal-soft: rgba(168, 57, 43, 0.22);
+      --hist: #5884ab;
+      --hist-soft: rgba(88, 132, 171, 0.20);
+      --hist-text: #c2dcf2;
+      --rom-text: #f5c1ba;
+      --radius: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,36 +42,38 @@
 
     body {
       font-family: "Noto Sans KR", "Pretendard", "Malgun Gothic", sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(ellipse 70% 38% at 50% 240px, rgba(216, 178, 108, 0.05), transparent 70%),
+        var(--bg);
       color: var(--text);
       line-height: 1.58;
       min-height: 100vh;
     }
 
-    /* 헤더 — 백지 위 옅은 원산(遠山) 수묵 안개 */
+    /* ── 상단 배너: 한지 흰 바탕 + 은은한 수묵 능선 + 주사 낙관 ── */
     header {
       position: relative;
       overflow: hidden;
-      padding: 54px 20px 38px;
+      width: 100%;
+      padding: 50px 20px 36px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #2d2720;
       background:
-        radial-gradient(ellipse 68% 90% at 50% 0%, rgba(25, 24, 22, 0.045), transparent 72%),
-        linear-gradient(180deg, #f8f7f3 0%, #ffffff 68%, #fcfbf9 100%);
+        radial-gradient(ellipse 68% 92% at 50% 0%, rgba(25, 24, 22, 0.05), transparent 72%),
+        linear-gradient(180deg, #f8f7f3 0%, #ffffff 70%, #f7f5f0 100%);
     }
 
-    /* 은은한 수묵 산수 능선 실루엣 (하단 배경) */
     header::before {
       content: "";
       position: absolute;
       inset: auto 0 0 0;
-      height: 130px;
+      height: 126px;
       pointer-events: none;
       background-repeat: no-repeat;
       background-position: bottom center;
       background-size: cover;
-      opacity: 0.75;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0,128 C140,92 260,118 410,80 C560,42 690,104 860,62 C1020,24 1160,90 1310,58 C1370,45 1410,54 1440,60 L1440,160 L0,160 Z' fill='%23191816' fill-opacity='0.032'/%3E%3Cpath d='M0,142 C180,108 320,136 520,100 C700,68 850,124 1030,92 C1190,64 1320,110 1440,96 L1440,160 L0,160 Z' fill='%23191816' fill-opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.85;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0,126 C140,88 260,118 410,78 C560,38 690,104 860,60 C1020,22 1160,92 1310,56 C1370,42 1410,52 1440,58 L1440,160 L0,160 Z' fill='%23191816' fill-opacity='0.042'/%3E%3Cpath d='M0,140 C180,106 320,136 520,98 C700,64 850,122 1030,90 C1190,62 1320,108 1440,94 L1440,160 L0,160 Z' fill='%23191816' fill-opacity='0.055'/%3E%3C/svg%3E");
     }
 
     header > * {
@@ -81,7 +81,6 @@
       z-index: 1;
     }
 
-    /* 낙관(朱印) 배지 */
     .seal-badge {
       display: inline-flex;
       align-items: center;
@@ -90,12 +89,12 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--seal);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid var(--seal);
+      color: var(--paper-seal);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--paper-seal);
       padding: 4px 12px;
       border-radius: 2px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       box-shadow: inset 0 0 0 1px rgba(163, 50, 36, 0.14);
     }
 
@@ -103,7 +102,7 @@
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: clamp(27px, 4.4vw, 42px);
       font-weight: 700;
-      color: var(--ink);
+      color: var(--paper-ink);
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
@@ -111,7 +110,7 @@
     .quote {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: clamp(13px, 2vw, 15px);
-      color: var(--muted);
+      color: var(--paper-muted);
       margin-bottom: 22px;
     }
 
@@ -123,37 +122,30 @@
     }
 
     .stat-pill {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--paper-border);
       border-radius: 999px;
       padding: 5px 14px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--paper-muted);
     }
 
     .stat-pill strong {
-      color: var(--ink);
+      color: var(--paper-ink);
       font-weight: 700;
     }
 
-    /* 메인 컨테이너 */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 18px 80px;
-    }
-
-    /* 상단 고정 툴바 */
+    /* ── 배너 아래 전체 풀폭 다크 툴바 ── */
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      width: 100%;
+      background: rgba(15, 14, 12, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      margin: 0 -18px 20px;
-      padding: 16px 18px 13px;
+      padding: 15px 18px 13px;
     }
 
     .toolbar-row {
@@ -169,15 +161,15 @@
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
 
     button.tab {
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
+      background: var(--card);
+      color: var(--text);
       padding: 8px 15px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -185,15 +177,14 @@
     }
 
     button.tab:hover {
-      background: var(--bg-paper);
+      background: var(--card-hover);
       border-color: var(--border-strong);
-      color: var(--ink);
     }
 
     button.tab.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #14110e;
       font-weight: 700;
     }
 
@@ -208,13 +199,12 @@
     input[type="search"] {
       flex: 1;
       padding: 9px 13px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-paper);
+      background: var(--card);
       color: var(--text);
       font-size: 13px;
       min-width: 0;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     input[type="search"]::placeholder { color: var(--dim); }
@@ -222,15 +212,14 @@
     input[type="search"]:focus,
     select:focus {
       outline: none;
-      border-color: var(--ink);
-      background: #ffffff;
+      border-color: var(--gold);
     }
 
     select {
       padding: 9px 10px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-paper);
+      background: var(--card);
       color: var(--text);
       font-size: 12px;
       cursor: pointer;
@@ -249,7 +238,7 @@
 
     button.chip {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-elev);
       color: var(--muted);
       padding: 4px 11px;
       border-radius: 999px;
@@ -259,19 +248,24 @@
     }
 
     button.chip:hover {
-      color: var(--ink);
+      color: var(--text);
       border-color: var(--border-strong);
-      background: var(--bg-paper);
     }
 
     button.chip.active {
-      border-color: var(--ink);
-      color: var(--ink);
-      background: var(--ink-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
       font-weight: 700;
     }
 
-    /* 메타 바 */
+    /* ── 메인 컨테이너 ── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
@@ -292,29 +286,28 @@
 
     .mini-badge {
       display: inline-block;
-      padding: 2px 7px;
-      border-radius: 3px;
+      padding: 2px 8px;
+      border-radius: 4px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     .mini-badge.hist {
       background: var(--hist-soft);
       color: var(--hist-text);
-      border: 1px solid rgba(53, 88, 115, 0.28);
+      border: 1px solid rgba(114, 159, 198, 0.4);
     }
 
     .mini-badge.rom {
       background: var(--seal-soft);
       color: var(--rom-text);
-      border: 1px solid rgba(163, 50, 36, 0.28);
+      border: 1px solid rgba(196, 81, 67, 0.45);
     }
 
     .mini-badge.ev {
-      background: var(--ochre-soft);
-      color: var(--ochre-text);
-      border: 1px solid rgba(134, 101, 44, 0.30);
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(216, 178, 108, 0.4);
     }
 
     /* 그리드 */
@@ -332,30 +325,27 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--ink);
+      border-color: var(--gold);
       background: var(--card-hover);
-      box-shadow: var(--shadow-hover);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
-    /* 썸네일: 흰 배경 수묵화 인물이 경계 없이 어우러지도록 순백 바탕 */
     .thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #ffffff;
+      background: #0b0a09;
       overflow: hidden;
-      border-bottom: 1px solid #ece8e1;
+      border-bottom: 1px solid var(--border);
     }
 
     .thumb.event {
       aspect-ratio: 4 / 3;
-      background: var(--bg-paper);
     }
 
     .thumb img {
@@ -374,14 +364,14 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(25, 24, 22, 0.22);
-      color: var(--ink);
+      background: rgba(15, 14, 12, 0.84);
+      border: 1px solid rgba(216, 178, 108, 0.42);
+      color: var(--gold);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       padding: 2px 7px;
-      border-radius: 3px;
+      border-radius: 4px;
       backdrop-filter: blur(4px);
     }
 
@@ -399,10 +389,10 @@
       text-align: center;
       background: repeating-linear-gradient(
         -45deg,
-        #faf9f6,
-        #faf9f6 10px,
-        #f2f0ea 10px,
-        #f2f0ea 20px
+        #181512,
+        #181512 10px,
+        #12100e 10px,
+        #12100e 20px
       );
     }
 
@@ -415,7 +405,7 @@
     .thumb.missing .thumb-fallback { display: flex; }
 
     .card-body {
-      padding: 13px 14px 15px;
+      padding: 13px 14px 14px;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -428,20 +418,20 @@
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 700;
-      color: var(--ochre);
+      font-weight: 600;
+      color: var(--gold);
     }
 
     .card-title {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: 16px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.35;
     }
 
     .card-snippet {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -460,7 +450,7 @@
 
     /* 더 보기 */
     .pager {
-      margin-top: 34px;
+      margin-top: 32px;
       display: flex;
       justify-content: center;
       gap: 10px;
@@ -469,10 +459,10 @@
 
     .btn {
       border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--ink);
+      background: var(--card);
+      color: var(--text);
       padding: 10px 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -480,20 +470,20 @@
     }
 
     .btn:hover {
-      border-color: var(--ink);
-      background: var(--bg-paper);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
       font-weight: 700;
     }
 
     .btn.primary:hover {
-      background: #302e2a;
-      border-color: #302e2a;
+      background: var(--gold);
+      color: #14110e;
     }
 
     .empty {
@@ -501,16 +491,15 @@
       text-align: center;
       color: var(--muted);
       padding: 72px 20px;
-      border: 1px dashed var(--border-strong);
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
-      background: var(--bg-paper);
     }
 
-    /* 라이트박스 모달 — 화첩(畫帖)처럼 밝은 종이 위 감상 */
+    /* 라이트박스 모달 */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(24, 23, 21, 0.62);
+      background: rgba(6, 5, 4, 0.90);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: none;
@@ -523,9 +512,9 @@
     .lightbox.open { display: flex; }
 
     .lb-panel {
-      background: #ffffff;
+      background: var(--bg-elev);
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border-radius: 12px;
       max-width: 1080px;
       width: 100%;
       max-height: 92vh;
@@ -533,7 +522,7 @@
       grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.95fr);
       overflow: hidden;
       position: relative;
-      box-shadow: var(--shadow-modal);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
     }
 
     .lb-close {
@@ -544,8 +533,8 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
+      background: rgba(15, 14, 12, 0.9);
+      color: var(--text);
       font-size: 20px;
       cursor: pointer;
       z-index: 4;
@@ -555,28 +544,24 @@
       transition: 0.15s ease;
     }
 
-    .lb-close:hover {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
+    .lb-close:hover { border-color: var(--gold); color: var(--gold); }
 
     .lb-media {
-      background: #ffffff;
+      background: #0b0a09;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 320px;
       max-height: 92vh;
-      padding: 20px;
+      padding: 16px;
       border-right: 1px solid var(--border);
     }
 
     .lb-media img {
       max-width: 100%;
-      max-height: 84vh;
+      max-height: 85vh;
       object-fit: contain;
-      border-radius: 4px;
+      border-radius: 6px;
       display: block;
     }
 
@@ -585,13 +570,11 @@
       display: flex;
       width: 100%;
       min-height: 320px;
-      border-radius: 6px;
-      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
     }
 
     .lb-info {
-      background: var(--bg-paper);
-      padding: 26px 24px 20px;
+      padding: 24px 24px 20px;
       overflow-y: auto;
       max-height: 92vh;
       display: flex;
@@ -601,7 +584,7 @@
 
     .lb-cat {
       font-size: 12px;
-      color: var(--seal);
+      color: var(--gold);
       font-weight: 700;
       letter-spacing: 0.02em;
       padding-right: 36px;
@@ -610,7 +593,7 @@
     .lb-title {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: clamp(20px, 2.8vw, 26px);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.3;
     }
 
@@ -619,59 +602,52 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      background: #ffffff;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 8px 10px;
     }
 
     .code-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
-      color: var(--ink);
-      font-weight: 600;
+      color: var(--gold);
       flex: 1;
       min-width: 120px;
     }
 
     .copy-btn {
       border: 1px solid var(--border-strong);
-      background: var(--bg-paper);
-      color: var(--ink);
+      background: var(--card);
+      color: var(--text);
       font-size: 11px;
-      font-weight: 500;
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 5px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
-    .copy-btn:hover {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
 
     .desc-block {
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 13px 14px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--card);
     }
 
     .desc-block.hist {
       border-left: 3px solid var(--hist);
-      background: linear-gradient(90deg, var(--hist-soft), #ffffff 40%);
+      background: linear-gradient(90deg, var(--hist-soft), var(--card) 38%);
     }
 
     .desc-block.rom {
       border-left: 3px solid var(--seal);
-      background: linear-gradient(90deg, var(--seal-soft), #ffffff 40%);
+      background: linear-gradient(90deg, var(--seal-soft), var(--card) 38%);
     }
 
     .desc-block.ev {
-      border-left: 3px solid var(--ochre);
-      background: linear-gradient(90deg, var(--ochre-soft), #ffffff 40%);
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, var(--gold-soft), var(--card) 38%);
     }
 
     .desc-label {
@@ -685,10 +661,10 @@
 
     .desc-block.hist .desc-label { color: var(--hist-text); }
     .desc-block.rom .desc-label { color: var(--rom-text); }
-    .desc-block.ev .desc-label { color: var(--ochre-text); }
+    .desc-block.ev .desc-label { color: var(--gold); }
 
     .desc-body {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text);
       line-height: 1.68;
     }
@@ -710,16 +686,16 @@
 
     footer {
       border-top: 1px solid var(--border);
-      background: var(--bg-paper);
+      background: #0c0b09;
       text-align: center;
-      padding: 28px 18px 42px;
+      padding: 26px 18px 40px;
       color: var(--dim);
       font-size: 12px;
     }
 
     footer code {
-      color: var(--ink);
-      background: #ffffff;
+      color: var(--gold);
+      background: var(--card);
       border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 3px;
@@ -734,20 +710,18 @@
       height: 42px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--ink);
+      background: rgba(25, 23, 20, 0.94);
+      color: var(--gold);
       font-size: 16px;
       cursor: pointer;
       display: none;
       z-index: 40;
-      box-shadow: 0 6px 18px rgba(25, 24, 22, 0.12);
-      transition: 0.15s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .top-btn:hover {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
+      border-color: var(--gold);
+      background: var(--card-hover);
     }
 
     .top-btn.show { display: block; }
@@ -779,8 +753,7 @@
     <div class="stats" id="statsBar"></div>
   </header>
 
-  <main class="container">
-    <div class="toolbar">
+  <div class="toolbar">
       <div class="toolbar-row">
         <div class="tabs" id="tabs">
           <button class="tab active" data-tab="all">전체 (410)</button>
@@ -799,6 +772,7 @@
       <div class="chips-wrap" id="chips"></div>
     </div>
 
+  <main class="container">
     <div class="meta-bar">
       <div id="countText"></div>
       <div class="legend">
